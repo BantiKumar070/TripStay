@@ -1,0 +1,24 @@
+<% layout("/layouts/boilerplate") %>
+<% for(let location in groupedListings){ %>
+    <h5 class="mt-2 mb-3"><b>Popular homes in <%= location %></b></h5>
+    <div class="slider-wrapper">
+        <button class="prev">&#10094;</button>
+        <div class="location-slider">
+            <% groupedListings[location].forEach((listing)=>{ %>
+                <a href="/listings/<%= listing._id %>" class="listing-link">
+                    <div class="card listing-card">
+                        <img src="<%= listing.image.url %>"
+                             class="card-img-top listing-img">
+                        <div class="card-body">
+                            <p class="card-text">
+                                <b><%= listing.title %></b><br>
+                                ₹ <%= listing.price.toLocaleString("en-IN") %>
+                            </p>
+                        </div>
+                    </div>
+                </a>
+            <% }) %>
+        </div>
+        <button class="next">&#10095;</button>
+    </div>
+<% } %>
